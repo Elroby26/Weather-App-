@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherOS — Premium Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+    <div class="sun-rays" aria-hidden="true"></div>
+    <div class="cloud-layer" aria-hidden="true">
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="cloud cloud-c"></div>
+    </div>
+    <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Atmospheric Intelligence</p>
+          <h1>WeatherOS</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="pill-button" id="themeToggle" type="button">🌙</button>
+          <button class="pill-button" id="locationButton" type="button">
+            📍 Detect
+          </button>
+          <button class="pill-button" id="unitToggle" type="button">°C</button>
+        </div>
+      </header>
+
+      <section class="search-panel glass-card" id="searchPanel">
+        <form class="search-form" id="searchForm">
+          <label class="search-input-wrap" for="cityInput">
+            <span class="search-icon">⌕</span>
+            <input
+              id="cityInput"
+              name="city"
+              type="text"
+              autocomplete="off"
+              placeholder="Search any city..."
+            />
+          </label>
+          <button class="primary-button" id="searchButton" type="submit">
+            <span class="button-label">Search</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="status-card hidden" id="statusCard" role="alert"></div>
+      </section>
+
+      <section class="weather-panel glass-card" id="weatherPanel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Live Conditions</p>
+            <h2 id="cityName">Loading city…</h2>
+          </div>
+          <button class="icon-button" id="favoriteButton" type="button">
+            ☆
+          </button>
+        </div>
+
+        <div class="weather-main">
+          <div class="weather-copy">
+            <p class="date-time" id="dateTime">—</p>
+            <p class="weather-description" id="weatherDescription">
+              Preparing your forecast…
+            </p>
+            <div class="temp-block">
+              <div class="temperature" id="temperature">--°</div>
+              <div class="sub-temp">
+                <span>Feels like</span>
+                <strong id="feelsLike">--°</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="weather-visual">
+            <div class="weather-icon-wrap">
+              <img id="weatherIcon" alt="Weather icon" src="" />
+            </div>
+            <div class="weather-badges">
+              <span class="badge" id="countryBadge">—</span>
+              <span class="badge" id="humidityBadge">Humidity —</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Humidity</span>
+            <strong id="humidity">--%</strong>
+          </article>
+          <article class="stat-card">
+            <span>Wind</span>
+            <strong id="windSpeed">-- km/h</strong>
+          </article>
+          <article class="stat-card">
+            <span>Pressure</span>
+            <strong id="pressure">-- hPa</strong>
+          </article>
+          <article class="stat-card">
+            <span>Visibility</span>
+            <strong id="visibility">-- km</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="glass-card compact-card">
+          <div class="section-head">
+            <h3>Recent Cities</h3>
+            <button class="text-button" id="clearRecentButton" type="button">
+              Clear
+            </button>
+          </div>
+          <div class="chip-list" id="recentCities"></div>
+        </div>
+
+        <div class="glass-card compact-card">
+          <div class="section-head">
+            <h3>Favorites</h3>
+          </div>
+          <div class="chip-list" id="favoriteCities"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
